@@ -1095,8 +1095,11 @@ for(;;){var y=sym(L);if(y<256)o.push(y);else if(y===256)break;else{y-=257;var le
         #vatandasKullanim details[open] summary { border-bottom: 1px solid #e2e8f0; background: #fffbeb; }
         #vatandasKullanim .vk-ic { padding: 10px 14px 12px; }
         body.rol-vatandas #vatandasModSecici { display: none !important; }
-        body.rol-vatandas button[onclick*="addPenaltyRow()"] { display: flex !important; background: #16a34a !important; color: #fff !important; border-color: #15803d !important; font-weight: 800; padding: 6px 12px; }
-        body.rol-vatandas button[onclick*="addPenaltyRow()"]:hover { background: #15803d !important; }
+        body.rol-vatandas button[onclick*="addPenaltyRow()"], body.rol-vatandas button[onclick*="addMahsupRow()"] { display: flex !important; background: #16a34a !important; color: #fff !important; border-color: #15803d !important; font-weight: 800; padding: 6px 12px; }
+        body.rol-vatandas button[onclick*="addPenaltyRow()"]:hover, body.rol-vatandas button[onclick*="addMahsupRow()"]:hover { background: #15803d !important; }
+        #raporDugmesiAlt { display: none; }
+        body.rol-vatandas #raporDugmesiAlt { display: block; margin-top: 12px; }
+        body.rol-vatandas #raporDugmesiAlt button { width: 100%; justify-content: center; padding: 11px 16px; font-size: 14px; }
         #vatandasKullanim p { margin: 0; }
         #vatandasKullanim p + p { margin-top: 6px; }
         #vatandasKullanim .vk-alt { font-weight: 800; color: #0f172a; margin: 10px 0 4px; }
@@ -1131,6 +1134,28 @@ for(;;){var y=sym(L);if(y<256)o.push(y);else if(y===256)break;else{y-=257;var le
 + '<li><b>Örgütlü Suç:</b> İlamda suçun örgüt faaliyeti çerçevesinde işlendiği yazıyorsa işaretleyin.</li>'
 + '<li><b>Mahsup:</b> Bu suçtan dolayı daha önce gözaltında veya tutuklu kaldıysanız o tarihleri girin; türünü (Gözaltı, Tutukluluk vb.) seçin. Tarihleri bilmiyorsanız yalnız <b>Gün</b> kutusuna gün sayısını yazabilirsiniz. Denetimli serbestlikte bulunup ihlal ettiyseniz türü <b>Denetimli Serbestlik (İhlal)</b> seçerek girin; böylece yeniden denetimli serbestlik hakkınız olup olmadığını öğrenebilirsiniz.</li>'
 + '</ul></div></details>';
+            // 2026-12-06 (kullanıcı): Vatandaş'ta "Müddetname Raporu (PDF/Yazdır)" düğmesi üst çubuktan raporun altına taşınır
+            function raporDugmesiYerlestir() {
+                const btn = document.querySelector('button[onclick="window.print()"]');
+                const kagit = document.getElementById('printSheet');
+                if (!btn || !kagit) return;
+                if (!btn.__asilYer) btn.__asilYer = { parent: btn.parentElement, next: btn.nextSibling };
+                let kap = document.getElementById('raporDugmesiAlt');
+                if (!kap) {
+                    kap = document.createElement('div');
+                    kap.id = 'raporDugmesiAlt'; kap.className = 'no-print print:hidden';
+                    kagit.insertAdjacentElement('afterend', kap);
+                }
+                if (document.body.classList.contains('rol-vatandas')) {
+                    if (btn.parentElement !== kap) kap.appendChild(btn);
+                } else if (btn.parentElement === kap) {
+                    btn.__asilYer.parent.insertBefore(btn, btn.__asilYer.next);
+                }
+            }
+            document.addEventListener('DOMContentLoaded', function () {
+                raporDugmesiYerlestir();
+                new MutationObserver(raporDugmesiYerlestir).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+            });
             function tekEkran() {
                 if (document.body.classList.contains('rol-vatandas')) document.body.classList.remove('hizli-mod');
             }
