@@ -29,18 +29,19 @@
     d.id = 'infazciCerezSerit';
     d.setAttribute('role', 'dialog');
     d.setAttribute('aria-label', 'Çerez tercihi');
-    d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:99999;max-width:760px;margin:0 auto;' +
-      'background:#0f172a;color:#f1f5f9;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);' +
-      'padding:14px 16px;font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;' +
-      'display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;';
+    d.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:99999;' +
+      'width:max-content;max-width:calc(100% - 16px);box-sizing:border-box;' +
+      'background:#ffffff;color:#475569;border:1px solid #e2e8f0;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.08);' +
+      'padding:5px 6px 5px 10px;font:12px/1.4 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;' +
+      'display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;justify-content:center;';
+    var btn = 'background:transparent;color:#475569;border:1px solid #cbd5e1;border-radius:6px;padding:3px 8px;font:inherit;cursor:pointer;';
     d.innerHTML =
-      '<div style="flex:1 1 320px;">Sitemizi geliştirmek için ziyaret istatistiklerini (Google Analytics) kullanmak istiyoruz. ' +
-      'Hesaplamaya girdiğiniz bilgiler ölçülmez ve kimseye gönderilmez. ' +
-      '<a href="/cerez-politikasi.html" style="color:#fbbf24;text-decoration:underline;">Çerez Politikası</a></div>' +
-      '<div style="display:flex;gap:8px;flex:0 0 auto;">' +
-      '<button type="button" id="infazciCerezRed" style="background:transparent;color:#e2e8f0;border:1px solid #64748b;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;">Reddet</button>' +
-      '<button type="button" id="infazciCerezKabul" style="background:#fbbf24;color:#0f172a;border:0;border-radius:8px;padding:8px 14px;font-weight:800;cursor:pointer;">Kabul et</button>' +
-      '</div>';
+      '<span>Bu site çerez kullanır. ' +
+      '<a href="/cerez-politikasi.html" style="color:#475569;text-decoration:underline;">Çerez Politikası</a></span>' +
+      '<span style="display:flex;gap:6px;">' +
+      '<button type="button" id="infazciCerezRed" style="' + btn + '">Reddet</button>' +
+      '<button type="button" id="infazciCerezKabul" style="' + btn + 'background:#f1f5f9;color:#334155;">Kabul et</button>' +
+      '</span>';
     document.body.appendChild(d);
     document.getElementById('infazciCerezKabul').onclick = function () { tercihYaz('kabul'); seritKaldir(); gaYukle(); };
     document.getElementById('infazciCerezRed').onclick = function () { tercihYaz('red'); seritKaldir(); };
