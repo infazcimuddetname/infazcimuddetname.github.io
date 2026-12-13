@@ -148,7 +148,7 @@ for(;;){var y=sym(L);if(y<256)o.push(y);else if(y===256)break;else{y-=257;var le
             </div>
         </div>
     </header>
-    <div id="vatandasTanitim" class="no-print"><div class="vt-kutu"><div class="vt-baslik">Sadece "ne zaman çıkarım" değil, her şeyi hesaplar:</div><ul><li>Koşullu salıverilme ve hakederek tahliye tarihi</li><li>Açık cezaevine ayrılma, <b>erken açık (60 puan)</b> ve denetimli serbestlik tarihi</li><li>Mahsupta kapalı ve açık cezaevinde geçen süreler ayrı ayrı hesaplanır (gir-çık hesabında önemlidir)</li><li>+3 yıl (31.07.2023) ve 04.06.2025 değişiklikleri suç tarihine göre otomatik uygulanır</li><li>Her tarihin <b>neden o gün çıktığı</b> raporda madde madde açıklanır</li></ul></div></div>
+    <div id="vatandasTanitim" class="no-print"><div class="vt-kutu"><div class="vt-baslik">Sadece "ne zaman çıkarım" değil, her şeyi hesaplar:</div><ul><li>Koşullu salıverilme ve hakederek tahliye tarihi</li><li>Açık cezaevi, <b>erken açık (60 puan)</b> ve denetimli serbestlik tarihi</li><li>Mahsupta kapalı ve açıkta geçen süreler ayrı hesaplanır (gir-çık için önemli)</li><li>+3 yıl (31.07.2023) ve 04.06.2025 değişiklikleri suç tarihine göre uygulanır</li><li class="vt-ek"><b>Katalog suçlar</b> (öldürme, cinsel, uyuşturucu, terör, örgütlü) ve <b>eşe karşı</b> suçların özel açık ve denetim kuralları</li><li class="vt-ek">Cinsel suçlarda ve eşe, çocuğa karşı öldürmede +3 için <b>kesinleşme tarihi</b> de dikkate alınır</li><li class="vt-ek"><b>Mükerrirlik</b> (1. ve 2. kez), <b>içtima</b> ve mahsup dahil</li><li class="vt-tel"><b>Katalog</b> ve <b>eşe karşı</b> suçlar, <b>kesinleşme tarihi</b>, <b>mükerrirlik</b> ve <b>içtima</b> dahil</li><li>Her tarihin <b>neden o gün çıktığı</b> raporda açıklanır</li></ul></div></div>
 
     <!-- Main Grid Layout -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-3 grid grid-cols-1 lg:grid-cols-12 gap-3">
@@ -845,10 +845,12 @@ for(;;){var y=sym(L);if(y<256)o.push(y);else if(y===256)break;else{y-=257;var le
         #vatandasTanitim, #vatandasKullanim { display: none; }
         body.rol-vatandas header h1 + p { display: none !important; }
         body.rol-vatandas #vatandasTanitim { display: block; max-width: 80rem; margin: 14px auto 0; padding: 0 16px; }
-        #vatandasTanitim .vt-kutu { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 14px; padding: 14px 16px; color: #0f172a; }
-        #vatandasTanitim .vt-baslik { font-weight: 800; font-size: 15px; margin-bottom: 8px; }
-        #vatandasTanitim ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 5px 18px; }
-        #vatandasTanitim li { font-size: 13px; line-height: 1.45; padding-left: 22px; position: relative; color: #334155; }
+        #vatandasTanitim .vt-kutu { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 14px; padding: 10px 14px; color: #0f172a; }
+        #vatandasTanitim .vt-baslik { font-weight: 800; font-size: 14.5px; margin-bottom: 4px; }
+        #vatandasTanitim ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1px 18px; }
+        #vatandasTanitim li { font-size: 13px; line-height: 1.35; padding-left: 22px; position: relative; color: #334155; }
+        #vatandasTanitim .vt-tel { display: none; }
+        @media (max-width: 640px) { #vatandasTanitim ul { grid-template-columns: 1fr; } #vatandasTanitim li { font-size: 12.5px; line-height: 1.3; } #vatandasTanitim .vt-ek { display: none; } #vatandasTanitim .vt-tel { display: block; } #vatandasTanitim .vt-kutu { padding: 8px 12px; } body.rol-vatandas #vatandasTanitim { margin-top: 8px; } }
         #vatandasTanitim li::before { content: '\2714'; position: absolute; left: 2px; top: 0; color: #16a34a; font-weight: 800; }
         body.rol-vatandas #vatandasKullanim { display: block; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; font-size: 12.5px; line-height: 1.55; color: #334155; }
         body.rol-vatandas #vatandasKullanim { padding: 0; overflow: hidden; }
