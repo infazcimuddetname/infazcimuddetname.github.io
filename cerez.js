@@ -58,3 +58,51 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla);
   else basla();
 })();
+
+/* İNFAZCI — site içi ölçüm olayları (2026-12-14). Yalnız çerez onayı verenlerde gönderilir.
+   Hesaplamaya girilen hiçbir bilgi (suç, ceza, tarih) gönderilmez; sadece "hesap yapıldı" ve
+   site içinde hangi sayfadan hangi sayfaya geçildiği sayılır. */
+(function () {
+  function olay(ad, p) { try { if (typeof window.gtag === 'function') window.gtag('event', ad, p || {}); } catch (e) {} }
+  function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
+
+  function hesapIzle() {
+    var kolon = document.getElementById('raporKolon');
+    var stt = document.getElementById('repStt');
+    if (!kolon || !stt || typeof MutationObserver === 'undefined') return;
+    var son = '', zaman = null;
+    function kontrol() {
+      var t = (stt.innerText || '').trim();
+      if (!/\d{2}[.\/]\d{2}[.\/]\d{4}/.test(t)) return;
+      var imza = t + '|' + ((document.getElementById('repBtt') || {}).innerText || '');
+      if (imza === son) return;
+      var ilk = !son;
+      son = imza;
+      ss('infazci_hesap_yapildi', '1');
+      olay('hesaplama_yapildi', { ilk_hesap: ilk ? 'evet' : 'hayir' });
+    }
+    new MutationObserver(function () { clearTimeout(zaman); zaman = setTimeout(kontrol, 4000); })
+      .observe(kolon, { childList: true, subtree: true, characterData: true });
+    var yazdir = window.print;
+    window.print = function () { olay('rapor_yazdir'); return yazdir.apply(window, arguments); };
+  }
+
+  function gecisIzle() {
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+      if (u.hostname === location.hostname) {
+        if (u.pathname === location.pathname) return;
+        olay('site_ici_gecis', { kaynak_sayfa: location.pathname, hedef_sayfa: u.pathname,
+          hesaptan_sonra: ss('infazci_hesap_yapildi') ? 'evet' : 'hayir' });
+      } else if (/youtube\.com|youtu\.be|instagram\.com|tiktok\.com|x\.com|facebook\.com|threads\./.test(u.hostname)) {
+        olay('sosyal_medyaya_gecis', { kaynak_sayfa: location.pathname, hedef: u.hostname });
+      }
+    }, true);
+  }
+
+  function basla() { hesapIzle(); gecisIzle(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla);
+  else basla();
+})();
