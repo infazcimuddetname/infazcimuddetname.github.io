@@ -951,5 +951,10 @@ for(;;){var y=sym(L);if(y<256)o.push(y);else if(y===256)break;else{y-=257;var le
         })();
     </script>
 <script src="/cerez.js" defer></script>
+<script>/* 2026-12-14 geçici: açık süresi tablosu tamamlanana kadar "tabloda bulunamadı" notu gösterilmez */
+(function(){function d(){var e=document.getElementById('repAciklama');if(!e)return;var t=e.textContent;if(t.indexOf('tablosunda bulunamad')<0)return;var n=0;e.textContent=t.split('\n').filter(function(l){return l.indexOf('tablosunda bulunamad')<0}).map(function(l){return l.replace(/^\d+\.\s/,function(){n++;return n+'. '})}).join('\n')}
+function b(){var e=document.getElementById('repAciklama');if(!e)return;new MutationObserver(d).observe(e,{childList:true,characterData:true,subtree:true});d()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',b);else b()})();</script>
+
 </body>
 </html>
