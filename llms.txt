@@ -7,6 +7,9 @@
 - [Ceza süresine göre yatar tablosu](https://infazci.com.tr/ne-kadar-yatar/): 3 aydan 25 yıla kadar her ceza için kapalı, açık, denetimli serbestlik ve koşullu salıverilme süreleri; suç tarihine göre (31.07.2023 öncesi +3, 01.08.2023–03.06.2025, 04.06.2025 sonrası) ayrı ayrı.
 
 ## İnfaz rehberi
+- [Yatar hesaplama nasıl yapılır? (7 adım)](https://infazci.com.tr/rehber/yatar-hesaplama-nasil-yapilir.html)
+- [Müddetname nedir? Müddetname hesaplama](https://infazci.com.tr/rehber/muddetname-nedir.html)
+- [11. Yargı Paketi ile infaz hesaplama](https://infazci.com.tr/rehber/11-yargi-paketi-infaz-hesaplama.html)
 - [Ne kadar yatarım?](https://infazci.com.tr/rehber/ne-kadar-yatarim.html)
 - [İnfaz oranları ve koşullu salıverilme](https://infazci.com.tr/rehber/infaz-oranlari.html)
 - [Denetimli serbestlik](https://infazci.com.tr/rehber/denetimli-serbestlik.html)
