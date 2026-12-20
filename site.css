@@ -42,7 +42,7 @@ details p{margin:8px 0 2px}
 
 /* rehber ayrımı (2026-12-12) */
 .serit{display:flex;align-items:center;gap:14px;background:#0f172a;color:#fff;border-radius:14px;padding:14px 16px;text-decoration:none;margin:0 0 18px}
-.serit .ik{font-size:28px;line-height:1}
+.serit .ik{font-size:28px;line-height:1;flex:none}
 .serit b{display:block;font-size:16.5px;color:#fbbf24}
 .serit span{font-size:14px;color:#cbd5e1}
 .serit .ok{margin-left:auto;font-size:22px;color:#fbbf24}

@@ -31,3 +31,5 @@
 ## Diğer
 - [Sık sorulan sorular](https://infazci.com.tr/sss.html)
 - [Hakkımızda](https://infazci.com.tr/hakkimizda.html)
+- [Kapalı Cezaevi Rehberi](https://infazci.com.tr/kapali-cezaevi-rehberi/)
+- [Açık Cezaevi Rehberi](https://infazci.com.tr/acik-cezaevi-rehberi/)
