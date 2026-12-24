@@ -29,18 +29,17 @@
     d.id = 'infazciCerezSerit';
     d.setAttribute('role', 'dialog');
     d.setAttribute('aria-label', 'Çerez tercihi');
-    d.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:99999;' +
+    d.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:6px;z-index:99999;' +
       'width:max-content;max-width:calc(100% - 16px);box-sizing:border-box;' +
-      'background:#ffffff;color:#475569;border:1px solid #e2e8f0;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.08);' +
-      'padding:5px 6px 5px 10px;font:12px/1.4 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;' +
-      'display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;justify-content:center;';
-    var btn = 'background:transparent;color:#475569;border:1px solid #cbd5e1;border-radius:6px;padding:3px 8px;font:inherit;cursor:pointer;';
+      'background:#ffffff;color:#64748b;border:1px solid #e2e8f0;border-radius:7px;box-shadow:0 1px 4px rgba(0,0,0,.08);' +
+      'padding:3px 4px 3px 8px;font:11px/1.3 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;' +
+      'display:flex;flex-wrap:nowrap;gap:6px;align-items:center;justify-content:center;';
+    var btn = 'background:transparent;color:#475569;border:1px solid #cbd5e1;border-radius:5px;padding:2px 7px;min-height:24px;font:inherit;cursor:pointer;';
     d.innerHTML =
-      '<span>Bu site çerez kullanır. ' +
-      '<a href="/cerez-politikasi.html" style="color:#475569;text-decoration:underline;">Çerez Politikası</a></span>' +
-      '<span style="display:flex;gap:6px;">' +
+      '<a href="/cerez-politikasi.html" style="color:#475569;text-decoration:underline;">Çerez</a>' +
+      '<span style="display:flex;gap:4px;">' +
       '<button type="button" id="infazciCerezRed" style="' + btn + '">Reddet</button>' +
-      '<button type="button" id="infazciCerezKabul" style="' + btn + 'background:#f1f5f9;color:#334155;">Kabul et</button>' +
+      '<button type="button" id="infazciCerezKabul" style="' + btn + 'background:#f1f5f9;color:#334155;">Kabul</button>' +
       '</span>';
     document.body.appendChild(d);
     document.getElementById('infazciCerezKabul').onclick = function () { tercihYaz('kabul'); seritKaldir(); gaYukle(); };
@@ -105,4 +104,15 @@
   function basla() { hesapIzle(); gecisIzle(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', basla);
   else basla();
+})();
+
+/* İNFAZCI — çerezsiz ziyaretçi sayacı (Cloudflare Web Analytics, 2026-12-25).
+   Çerez kullanmadığı için onaydan bağımsız çalışır; hesaplamaya girilen hiçbir bilgi gönderilmez. */
+(function () {
+  if (!/(^|\.)infazci\.com\.tr$/.test(location.hostname)) return;
+  var s = document.createElement('script');
+  s.type = 'module';
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', '{"token": "454fa3967c0949929abb4f50f0b482ec"}');
+  document.body.appendChild(s);
 })();
